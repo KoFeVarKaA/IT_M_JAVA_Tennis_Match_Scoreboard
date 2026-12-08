@@ -61,6 +61,18 @@
           <artifactId>mapstruct</artifactId>
           <version>1.6.0</version>
       </dependency>
+      <dependency>
+          <groupId>org.projectlombok</groupId>
+          <artifactId>lombok</artifactId>
+          <version>1.18.48</version>
+          <scope>provided</scope>
+      </dependency>
+      <dependency>
+          <groupId>org.hibernate</groupId>
+          <artifactId>hibernate-core</artifactId>
+          <version>7.4.17.Final</version>
+          <type>pom</type>
+      </dependency>
   </dependencies>
   <build>
     <finalName>IT_M_JAVA_Tennis_Match_Scoreboard</finalName>
