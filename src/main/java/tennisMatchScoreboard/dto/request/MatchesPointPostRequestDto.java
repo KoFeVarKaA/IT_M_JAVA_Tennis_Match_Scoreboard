@@ -1,5 +1,5 @@
 package tennisMatchScoreboard.dto.request;
 
-public record MathcesPointPostRequestDto (
+public record MatchesPointPostRequestDto(
         String name
 ) {}
