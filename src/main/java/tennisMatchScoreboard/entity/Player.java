@@ -17,6 +17,6 @@ public class Player {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(unique = true)
+    @Column(nullable = false, unique = true)
     private String name;
 }
