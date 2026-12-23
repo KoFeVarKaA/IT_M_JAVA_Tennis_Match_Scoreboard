@@ -1,10 +1,12 @@
 package tennisMatchScoreboard.models;
 
+import lombok.Getter;
 import tennisMatchScoreboard.enums.GamePoint;
 import tennisMatchScoreboard.enums.PlayerNumber;
 
 import java.util.UUID;
 
+@Getter
 public class OpenMatch {
     private final UUID uuid;
     private final PlayerState firstPlayerState;
@@ -13,8 +15,8 @@ public class OpenMatch {
     private boolean isTieBreak = false;
     private String winnerName = null;
 
-    public OpenMatch (String firstPlayerName, String secondPlayerName) {
-        this.uuid = UUID.randomUUID();
+    public OpenMatch (UUID uuid, String firstPlayerName, String secondPlayerName) {
+        this.uuid = uuid;
         this.firstPlayerState = new PlayerState(firstPlayerName);
         this.secondPlayerState = new PlayerState(secondPlayerName);
     }
