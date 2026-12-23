@@ -1,5 +1,7 @@
 package tennisMatchScoreboard.dto.response;
 
+import java.util.UUID;
+
 public record MatchesPostResponseDto (
-        int id
+        UUID id
 ) {}
