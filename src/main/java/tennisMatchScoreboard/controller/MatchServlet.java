@@ -7,11 +7,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tennisMatchScoreboard.dto.request.MatchGetRequestDto;
 import tennisMatchScoreboard.dto.request.MatchPostRequestDto;
+import tennisMatchScoreboard.dto.response.MatchGetResponseDto;
 import tennisMatchScoreboard.service.MatchService;
 import tennisMatchScoreboard.service.validator.PathValidator;
 import tennisMatchScoreboard.service.validator.PlayerValidator;
 import tennisMatchScoreboard.service.validator.UuidValidator;
+import tennisMatchScoreboard.utils.ResponseMakerUtil;
 
 import java.util.UUID;
 
@@ -33,10 +36,9 @@ public class MatchServlet extends HttpServlet {
         this.playerValidator = (PlayerValidator) context.getAttribute("playerValidator");
     }
 
-    //    Реализовать doGet и doPost (смотри в нейронке)
-    //    doPost - начисление очка указанному игроку и получение обновлённого счёта
-    //    doGet - получение текущего счёта матча по его uuid
+    // Подумать,что делать чтобы нельзя было добавлять очки уже законченному матчу (в плане UI)
 
+    ///    doGet - получение текущего счёта матча по его uuid
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) {
         String messageRequest = "doGET - /matches";
@@ -46,14 +48,32 @@ public class MatchServlet extends HttpServlet {
         uuidValidator.validate(messageRequest, uuidRaw);
         UUID uuid = UUID.fromString(uuidRaw);
 
+        MatchGetRequestDto requestDto = new MatchGetRequestDto(uuid);
+        LOGGER.info("{}{}", messageRequest, pathInfo);
+
+        MatchGetResponseDto responseDto = service.getMatch(requestDto);
+
+        ResponseMakerUtil.sendJson(response, HttpServletResponse.SC_OK, responseDto);
+    }
+
+    ///    doPost - начисление очка указанному игроку и получение обновлённого счёта
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) {
+        String messageRequest = "doPost - /matches";
+        String pathInfo = request.getPathInfo();
+        pathValidator.validate(messageRequest, pathInfo, 3);
+        String uuidRaw =  pathInfo.split("/")[1];
+        uuidValidator.validate(messageRequest, uuidRaw);
+        UUID uuid = UUID.fromString(uuidRaw);
+
         MatchPostRequestDto requestDto = new MatchPostRequestDto(
                 uuid,
                 request.getParameter("name"));
-        LOGGER.info("{} data = {}", messageRequest, requestDto);
+        LOGGER.info("{}{} data = {}", messageRequest, pathInfo, requestDto);
         playerValidator.validate(messageRequest, requestDto.name());
 
-        service.addPoint(requestDto);
+        MatchGetResponseDto responseDto = service.addPoint(requestDto);
 
-        response.setStatus(HttpServletResponse.SC_OK);
+        ResponseMakerUtil.sendJson(response, HttpServletResponse.SC_OK, responseDto);
     }
 }
